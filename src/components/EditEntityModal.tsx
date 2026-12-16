@@ -89,12 +89,12 @@ export const EditEntityModal: React.FC<Props> = ({ target, onClose, onSaved }) =
 
   return (
     <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-      <form onSubmit={save} className="w-full max-w-lg bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-2xl">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">
+      <form onSubmit={save} className="w-full max-w-lg bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden shadow-2xl">
+        <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
+          <h3 className="text-base font-bold text-white">
             Edit {target.type === 'campaign' ? 'Campaign' : target.type === 'ad_set' ? 'Ad Set' : 'Ad Creative'}
           </h3>
-          <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-slate-500 hover:text-slate-950">
+          <button type="button" onClick={onClose} className="p-1.5 rounded-lg text-zinc-400 hover:text-white">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -103,23 +103,23 @@ export const EditEntityModal: React.FC<Props> = ({ target, onClose, onSaved }) =
           {target.type === 'campaign' && (
             <>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Campaign Name</label>
+                <label className="block text-xs text-zinc-400 mb-1">Campaign Name</label>
                 <input
                   required
                   value={cmpName}
                   onChange={(e) => setCmpName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Daily Budget (₹ / $)</label>
+                <label className="block text-xs text-zinc-400 mb-1">Daily Budget (₹ / $)</label>
                 <input
                   type="number"
                   min={100}
                   required
                   value={cmpBudget}
                   onChange={(e) => setCmpBudget(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
             </>
@@ -128,46 +128,46 @@ export const EditEntityModal: React.FC<Props> = ({ target, onClose, onSaved }) =
           {target.type === 'ad_set' && (
             <>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Ad Set Name</label>
+                <label className="block text-xs text-zinc-400 mb-1">Ad Set Name</label>
                 <input
                   required
                   value={setName}
                   onChange={(e) => setSetName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Billing</label>
+                  <label className="block text-xs text-zinc-400 mb-1">Billing</label>
                   <select
                     value={setBilling}
                     onChange={(e) => setSetBilling(e.target.value as 'CLICKS' | 'IMPRESSIONS')}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                   >
                     <option value="CLICKS">CPC</option>
                     <option value="IMPRESSIONS">CPM</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Bid</label>
+                  <label className="block text-xs text-zinc-400 mb-1">Bid</label>
                   <input
                     type="number"
                     min={1}
                     required
                     value={setBid}
                     onChange={(e) => setSetBid(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Daily Budget</label>
+                  <label className="block text-xs text-zinc-400 mb-1">Daily Budget</label>
                   <input
                     type="number"
                     min={100}
                     required
                     value={setBudget}
                     onChange={(e) => setSetBudget(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                    className="w-full px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                   />
                 </div>
               </div>
@@ -177,54 +177,54 @@ export const EditEntityModal: React.FC<Props> = ({ target, onClose, onSaved }) =
           {target.type === 'ad' && (
             <>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Ad Name</label>
+                <label className="block text-xs text-zinc-400 mb-1">Ad Name</label>
                 <input
                   required
                   value={adName}
                   onChange={(e) => setAdName(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Headline</label>
+                <label className="block text-xs text-zinc-400 mb-1">Headline</label>
                 <input
                   required
                   value={adHeadline}
                   onChange={(e) => setAdHeadline(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
               <div>
-                <label className="block text-xs text-slate-500 mb-1">Primary Text</label>
+                <label className="block text-xs text-zinc-400 mb-1">Primary Text</label>
                 <textarea
                   rows={3}
                   required
                   value={adPrimary}
                   onChange={(e) => setAdPrimary(e.target.value)}
-                  className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">CTA Label</label>
+                  <label className="block text-xs text-zinc-400 mb-1">CTA Label</label>
                   <input
                     required
                     value={adCta}
                     onChange={(e) => setAdCta(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs text-slate-500 mb-1">Destination URL</label>
+                  <label className="block text-xs text-zinc-400 mb-1">Destination URL</label>
                   <input
                     required
                     value={adUrl}
                     onChange={(e) => setAdUrl(e.target.value)}
-                    className="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
+                    className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
                   />
                 </div>
               </div>
-              <p className="text-[11px] text-amber-600/90">
+              <p className="text-[11px] text-amber-400/90">
                 Editing creative text or destination URL sends the ad back to Pending Review.
               </p>
             </>
@@ -233,14 +233,14 @@ export const EditEntityModal: React.FC<Props> = ({ target, onClose, onSaved }) =
           {error && <div className="p-2.5 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-400">{error}</div>}
         </div>
 
-        <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50">
-          <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl border border-slate-300 text-xs text-slate-700">
+        <div className="px-6 py-4 border-t border-zinc-800 flex justify-end gap-2 bg-zinc-950/50">
+          <button type="button" onClick={onClose} className="px-4 py-2 rounded-xl border border-zinc-700 text-xs text-zinc-300">
             Cancel
           </button>
           <button
             type="submit"
             disabled={saving}
-            className="px-5 py-2 rounded-xl bg-[#0A7CFF] hover:bg-blue-500 text-slate-900 text-xs font-semibold disabled:opacity-50"
+            className="px-5 py-2 rounded-xl bg-[#0A7CFF] hover:bg-blue-500 text-white text-xs font-semibold disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Publish Changes'}
           </button>

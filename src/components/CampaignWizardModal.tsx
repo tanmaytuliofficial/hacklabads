@@ -198,19 +198,19 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-4xl bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col max-h-[90vh]">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div className="w-full max-w-4xl bg-[#0A0A0F] border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_24px_80px_rgba(0,0,0,0.85)] flex flex-col max-h-[90vh]">
+        <div className="px-6 py-4 border-b border-white/[0.07] flex items-center justify-between">
           <div>
-            <h2 className="text-base font-semibold text-slate-900">Create Campaign</h2>
-            <p className="text-xs text-slate-500">Configure campaign objective, audience &amp; budget, and creative</p>
+            <h2 className="text-base font-semibold text-white">Create Campaign</h2>
+            <p className="text-xs text-zinc-400">Configure campaign objective, audience &amp; budget, and creative</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-lg text-slate-500 hover:text-slate-950 hover:bg-slate-100 transition">
+          <button onClick={onClose} className="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-white/[0.06] transition">
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Stepper */}
-        <div className="px-6 py-3 bg-slate-50 border-b border-slate-200 flex items-center gap-3 text-xs font-medium">
+        <div className="px-6 py-3 bg-[#050507] border-b border-white/[0.07] flex items-center gap-3 text-xs font-medium">
           {[
             { n: 1, label: 'Campaign', icon: Target },
             { n: 2, label: 'Ad Set & Targeting', icon: Layers },
@@ -224,8 +224,8 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                 step === n
                   ? 'bg-[#0066FF] text-white'
                   : step > n
-                  ? 'text-emerald-600 bg-emerald-500/10'
-                  : 'text-slate-500 hover:text-slate-800'
+                  ? 'text-emerald-400 bg-emerald-500/10'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               {step > n ? <Check className="w-3.5 h-3.5" /> : <Icon className="w-3.5 h-3.5" />}
@@ -241,17 +241,17 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
           {step === 1 && (
             <div className="space-y-5">
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-1.5">Campaign Name</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-1.5">Campaign Name</label>
                 <input
                   value={campaignName}
                   onChange={(e) => setCampaignName(e.target.value)}
                   placeholder="Enter campaign name"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Campaign Objective</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Campaign Objective</label>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {OBJECTIVES.map((obj) => (
                     <button
@@ -261,11 +261,11 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                       className={`p-3.5 rounded-xl border text-left transition ${
                         objective === obj.id
                           ? 'bg-[#0078FF]/10 border-[#0078FF] text-white'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-slate-300'
+                          : 'bg-[#050507] border-white/[0.07] text-zinc-300 hover:border-white/20'
                       }`}
                     >
                       <div className="font-semibold text-sm">{obj.title}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{obj.desc}</div>
+                      <div className="text-xs text-zinc-400 mt-0.5">{obj.desc}</div>
                     </button>
                   ))}
                 </div>
@@ -273,39 +273,39 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
 
               <div className="grid sm:grid-cols-3 gap-4">
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Daily Budget (₹ / $)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">Daily Budget (₹ / $)</label>
                   <input
                     type="number"
                     min={100}
                     value={dailyBudgetMajor}
                     onChange={(e) => setDailyBudgetMajor(e.target.value)}
                     placeholder="e.g. 500"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Duration (Days)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">Duration (Days)</label>
                   <input
                     type="number"
                     min={1}
                     max={365}
                     value={durationDays}
                     onChange={(e) => setDurationDays(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Coupon Code (Optional)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">Coupon Code (Optional)</label>
                   <input
                     placeholder="Enter promo code"
                     value={couponCode}
                     onChange={(e) => setCouponCode(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono uppercase text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm font-mono uppercase text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
               </div>
               {couponCode.trim().toUpperCase() === 'DEMO' && (
-                <div className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700">
+                <div className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
                   Promo code <strong>DEMO</strong> applied — campaign is auto-funded, auto-approved, and goes live immediately.
                 </div>
               )}
@@ -316,27 +316,27 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
             <div className="space-y-5">
               <div className="grid sm:grid-cols-3 gap-4">
                 <div className="sm:col-span-1">
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Ad Set Name</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">Ad Set Name</label>
                   <input
                     value={adSetName}
                     onChange={(e) => setAdSetName(e.target.value)}
                     placeholder="Enter ad set name"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">Billing Event</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">Billing Event</label>
                   <select
                     value={billingEvent}
                     onChange={(e) => setBillingEvent(e.target.value as 'CLICKS' | 'IMPRESSIONS')}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white focus:outline-none focus:border-[#0078FF]"
                   >
                     <option value="CLICKS">CPC (Cost per Click)</option>
                     <option value="IMPRESSIONS">CPM (Per 1,000 Impressions)</option>
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1.5">
+                  <label className="block text-xs font-medium text-zinc-300 mb-1.5">
                     Max Bid ({billingEvent === 'CLICKS' ? 'CPC' : 'CPM'})
                   </label>
                   <input
@@ -345,18 +345,18 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                     value={bidMajor}
                     onChange={(e) => setBidMajor(e.target.value)}
                     placeholder="e.g. 10"
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Target HackLab Apps (Multi-App Delivery)</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Target HackLab Apps (Multi-App Delivery)</label>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {TARGET_APPS.map((app) => (
                     <label
                       key={app.id}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-slate-300 transition"
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#050507] border border-white/[0.08] cursor-pointer hover:border-white/20 transition"
                     >
                       <input
                         type="checkbox"
@@ -364,19 +364,19 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                         onChange={() => toggleItem(selectedApps, setSelectedApps, app.id)}
                         className="accent-[#0078FF]"
                       />
-                      <span className="text-xs text-slate-800">{app.label}</span>
+                      <span className="text-xs text-zinc-200">{app.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Placements</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Placements</label>
                 <div className="grid sm:grid-cols-2 gap-2">
                   {PLACEMENTS.map((p) => (
                     <label
                       key={p.id}
-                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer hover:border-slate-300 transition"
+                      className="flex items-center gap-2.5 p-2.5 rounded-xl bg-[#050507] border border-white/[0.08] cursor-pointer hover:border-white/20 transition"
                     >
                       <input
                         type="checkbox"
@@ -384,14 +384,14 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                         onChange={() => toggleItem(selectedPlacements, setSelectedPlacements, p.id)}
                         className="accent-[#0078FF]"
                       />
-                      <span className="text-xs text-slate-800">{p.label}</span>
+                      <span className="text-xs text-zinc-200">{p.label}</span>
                     </label>
                   ))}
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Locations</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Locations</label>
                 <div className="flex flex-wrap gap-2">
                   {LOCATIONS.map((loc) => (
                     <button
@@ -400,8 +400,8 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                       onClick={() => toggleItem(selectedLocations, setSelectedLocations, loc)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
                         selectedLocations.includes(loc)
-                          ? 'bg-[#0078FF]/15 border-[#0078FF] text-[#0066E0]'
-                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950'
+                          ? 'bg-[#0078FF]/15 border-[#0078FF] text-blue-300'
+                          : 'bg-[#050507] border-white/[0.08] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {loc}
@@ -411,7 +411,7 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Tech Stack &amp; Interest Targeting (Optional)</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Tech Stack &amp; Interest Targeting (Optional)</label>
                 <div className="flex flex-wrap gap-2">
                   {TECH_TAGS.map((tag) => (
                     <button
@@ -420,8 +420,8 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                       onClick={() => toggleItem(selectedTags, setSelectedTags, tag)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
                         selectedTags.includes(tag)
-                          ? 'bg-[#0078FF]/15 border-[#0078FF] text-[#0066E0]'
-                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950'
+                          ? 'bg-[#0078FF]/15 border-[#0078FF] text-blue-300'
+                          : 'bg-[#050507] border-white/[0.08] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {tag}
@@ -431,7 +431,7 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
               </div>
 
               <div>
-                <label className="block text-xs font-medium text-slate-700 mb-2">Developer Roles (Optional)</label>
+                <label className="block text-xs font-medium text-zinc-300 mb-2">Developer Roles (Optional)</label>
                 <div className="flex flex-wrap gap-2">
                   {DEV_ROLES.map((role) => (
                     <button
@@ -440,8 +440,8 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                       onClick={() => toggleItem(selectedRoles, setSelectedRoles, role)}
                       className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${
                         selectedRoles.includes(role)
-                          ? 'bg-emerald-500/15 border-emerald-500 text-emerald-700'
-                          : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950'
+                          ? 'bg-emerald-500/15 border-emerald-500 text-emerald-300'
+                          : 'bg-[#050507] border-white/[0.08] text-zinc-400 hover:text-white'
                       }`}
                     >
                       {role}
@@ -457,20 +457,20 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
               <div className="space-y-3">
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Ad Name</label>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">Ad Name</label>
                     <input
                       value={adName}
                       onChange={(e) => setAdName(e.target.value)}
                       placeholder="Enter ad name"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Format</label>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">Format</label>
                     <select
                       value={format}
                       onChange={(e) => setFormat(e.target.value as typeof format)}
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:outline-none focus:border-[#0078FF]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white focus:outline-none focus:border-[#0078FF]"
                     >
                       <option value="SPONSORED_CARD">Sponsored Card</option>
                       <option value="DISPLAY_BANNER">Display Banner</option>
@@ -479,85 +479,85 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Headline</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Headline</label>
                   <input
                     value={headline}
                     onChange={(e) => setHeadline(e.target.value)}
                     placeholder="Concise ad headline"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Primary Text</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Primary Text</label>
                   <textarea
                     rows={3}
                     value={primaryText}
                     onChange={(e) => setPrimaryText(e.target.value)}
                     placeholder="Describe your product or offer"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">CTA Label</label>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">CTA Label</label>
                     <input
                       value={ctaLabel}
                       onChange={(e) => setCtaLabel(e.target.value)}
                       placeholder="Learn More"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-slate-700 mb-1">Badge Text</label>
+                    <label className="block text-xs font-medium text-zinc-300 mb-1">Badge Text</label>
                     <input
                       value={badgeText}
                       onChange={(e) => setBadgeText(e.target.value)}
                       placeholder="Sponsored"
-                      className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                      className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                     />
                   </div>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Destination URL</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Destination URL</label>
                   <input
                     value={destinationUrl}
                     onChange={(e) => setDestinationUrl(e.target.value)}
                     placeholder="https://yourproduct.com"
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-slate-700 mb-1">Image URL (Optional)</label>
+                  <label className="block text-xs font-medium text-zinc-300 mb-1">Image URL (Optional)</label>
                   <input
                     value={mediaUrl}
                     onChange={(e) => setMediaUrl(e.target.value)}
                     placeholder="https://..."
-                    className="w-full px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#0078FF]"
+                    className="w-full px-3 py-2 rounded-xl bg-[#050507] border border-white/[0.08] text-sm text-white placeholder:text-zinc-600 focus:outline-none focus:border-[#0078FF]"
                   />
                 </div>
               </div>
 
               {/* Live Creative Preview */}
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-2">
                   Live Ad Preview
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-3">
-                  <div className="flex items-center justify-between text-xs text-slate-500">
-                    <span className="font-medium text-slate-800">{businessName || 'Advertiser'}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white/[0.04] border border-slate-200">{badgeText || 'Sponsored'}</span>
+                <div className="rounded-2xl border border-white/[0.08] bg-[#050507] p-4 space-y-3">
+                  <div className="flex items-center justify-between text-xs text-zinc-400">
+                    <span className="font-medium text-zinc-200">{businessName || 'Advertiser'}</span>
+                    <span className="px-2 py-0.5 rounded-full bg-white/[0.04] border border-white/[0.08]">{badgeText || 'Sponsored'}</span>
                   </div>
                   {mediaUrl && (
-                    <img src={mediaUrl} alt="Preview" className="w-full h-36 object-cover rounded-xl border border-slate-200" />
+                    <img src={mediaUrl} alt="Preview" className="w-full h-36 object-cover rounded-xl border border-white/[0.08]" />
                   )}
-                  <div className="text-base font-bold text-slate-900 leading-snug">
-                    {headline || <span className="text-slate-400">Ad headline preview</span>}
+                  <div className="text-base font-bold text-white leading-snug">
+                    {headline || <span className="text-zinc-600">Ad headline preview</span>}
                   </div>
-                  <p className="text-xs text-slate-700 leading-relaxed">
-                    {primaryText || <span className="text-slate-400">Primary ad copy will appear here.</span>}
+                  <p className="text-xs text-zinc-300 leading-relaxed">
+                    {primaryText || <span className="text-zinc-600">Primary ad copy will appear here.</span>}
                   </p>
-                  <div className="pt-2 border-t border-slate-200 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-500 truncate max-w-[180px]">
+                  <div className="pt-2 border-t border-white/[0.07] flex items-center justify-between">
+                    <span className="text-[11px] text-zinc-500 truncate max-w-[180px]">
                       {destinationUrl || 'https://...'}
                     </span>
                     <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#0066FF] text-white text-xs font-semibold">
@@ -567,7 +567,7 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                   </div>
                 </div>
                 {couponCode.trim().toUpperCase() !== 'DEMO' && (
-                  <p className="text-[11px] text-slate-500 mt-3">
+                  <p className="text-[11px] text-zinc-400 mt-3">
                     Ads enter <strong>Pending Review</strong> upon publishing and begin serving once approved.
                   </p>
                 )}
@@ -578,11 +578,11 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
           {error && <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-xs text-red-400">{error}</div>}
         </div>
 
-        <div className="px-6 py-4 border-t border-slate-200 flex items-center justify-between bg-slate-50">
+        <div className="px-6 py-4 border-t border-white/[0.07] flex items-center justify-between bg-[#050507]">
           <button
             type="button"
             onClick={() => (step > 1 ? setStep((step - 1) as 1 | 2) : onClose())}
-            className="px-4 py-2 rounded-xl border border-slate-200 text-sm text-slate-700 hover:text-slate-950 transition"
+            className="px-4 py-2 rounded-xl border border-white/[0.1] text-sm text-zinc-300 hover:text-white transition"
           >
             {step > 1 ? 'Back' : 'Cancel'}
           </button>
