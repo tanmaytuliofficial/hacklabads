@@ -77,40 +77,40 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
   return (
     <div className="space-y-6">
       <div className="grid md:grid-cols-3 gap-4">
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
-          <div className="flex items-center justify-between text-xs text-zinc-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white border border-slate-200">
+          <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
             <span>Prepaid Ad Wallet</span>
-            <Wallet className="w-4 h-4 text-blue-400" />
+            <Wallet className="w-4 h-4 text-[#0066E0]" />
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-slate-900">
             {account ? formatMoney(account.wallet_balance_paise, account.currency) : '—'}
           </div>
-          <div className="text-xs text-zinc-500 mt-1">Available for live CPC & CPM auctions</div>
+          <div className="text-xs text-slate-500 mt-1">Available for live CPC & CPM auctions</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
-          <div className="flex items-center justify-between text-xs text-zinc-400 mb-2">
+        <div className="p-5 rounded-2xl bg-white border border-slate-200">
+          <div className="flex items-center justify-between text-xs text-slate-500 mb-2">
             <span>Lifetime Ad Spend</span>
-            <CreditCard className="w-4 h-4 text-emerald-400" />
+            <CreditCard className="w-4 h-4 text-emerald-600" />
           </div>
-          <div className="text-2xl font-bold text-white">
+          <div className="text-2xl font-bold text-slate-900">
             {account ? formatMoney(account.total_spent_paise, account.currency) : '—'}
           </div>
-          <div className="text-xs text-zinc-500 mt-1">Account ID: {account?.id || '—'}</div>
+          <div className="text-xs text-slate-500 mt-1">Account ID: {account?.id || '—'}</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-zinc-900 border border-zinc-800">
-          <div className="text-xs text-zinc-400 mb-2">Gateway Status</div>
+        <div className="p-5 rounded-2xl bg-white border border-slate-200">
+          <div className="text-xs text-slate-500 mb-2">Gateway Status</div>
           <div className="space-y-1.5 text-xs">
             <div className="flex items-center justify-between">
-              <span className="text-zinc-300">Razorpay (UPI / Cards)</span>
-              <span className={gateways.razorpayConfigured ? 'text-emerald-400' : 'text-amber-400'}>
+              <span className="text-slate-700">Razorpay (UPI / Cards)</span>
+              <span className={gateways.razorpayConfigured ? 'text-emerald-600' : 'text-amber-600'}>
                 {gateways.razorpayConfigured ? 'Live Keys Active' : 'Sandbox Ready'}
               </span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-zinc-300">Stripe (Global Cards)</span>
-              <span className={gateways.stripeConfigured ? 'text-emerald-400' : 'text-amber-400'}>
+              <span className="text-slate-700">Stripe (Global Cards)</span>
+              <span className={gateways.stripeConfigured ? 'text-emerald-600' : 'text-amber-600'}>
                 {gateways.stripeConfigured ? 'Live Keys Active' : 'Sandbox Ready'}
               </span>
             </div>
@@ -118,13 +118,13 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
         </div>
       </div>
 
-      <form onSubmit={handleTopUp} className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
+      <form onSubmit={handleTopUp} className="p-6 rounded-2xl bg-white border border-slate-200 space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-semibold text-white">Add Funds to Ad Wallet</h3>
-            <p className="text-xs text-zinc-400">Instant credit via Razorpay or Stripe</p>
+            <h3 className="text-base font-semibold text-slate-900">Add Funds to Ad Wallet</h3>
+            <p className="text-xs text-slate-500">Instant credit via Razorpay or Stripe</p>
           </div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-[#0066E0] text-xs">
             <Sparkles className="w-3.5 h-3.5" />
             {gateways.razorpayConfigured || gateways.stripeConfigured ? 'Live Mode' : 'Test / Sandbox Mode'}
           </span>
@@ -138,8 +138,8 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
               onClick={() => setAmountMajor(preset)}
               className={`px-3 py-1 rounded-lg text-xs font-medium border transition ${
                 amountMajor === preset
-                  ? 'bg-[#0A7CFF]/20 border-[#0A7CFF] text-blue-300'
-                  : 'bg-zinc-950 border-zinc-800 text-zinc-400 hover:text-white'
+                  ? 'bg-[#0A7CFF]/20 border-[#0A7CFF] text-[#0066E0]'
+                  : 'bg-slate-50 border-slate-200 text-slate-500 hover:text-slate-950'
               }`}
             >
               +{account?.currency === 'USD' ? '$' : '₹'}{Number(preset).toLocaleString()}
@@ -149,21 +149,21 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
 
         <div className="grid sm:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Amount ({account?.currency || 'INR'})</label>
+            <label className="block text-xs text-slate-500 mb-1">Amount ({account?.currency || 'INR'})</label>
             <input
               type="number"
               min={100}
               value={amountMajor}
               onChange={(e) => setAmountMajor(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
             />
           </div>
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Payment Provider</label>
+            <label className="block text-xs text-slate-500 mb-1">Payment Provider</label>
             <select
               value={provider}
               onChange={(e) => setProvider(e.target.value as 'razorpay' | 'stripe')}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900"
             >
               <option value="razorpay">Razorpay (UPI / Cards / Netbanking)</option>
               <option value="stripe">Stripe (International Cards)</option>
@@ -181,20 +181,20 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
         </div>
 
         {message && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
+          <div className="flex items-center gap-2 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-700">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
             {message}
           </div>
         )}
       </form>
 
-      <div className="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-zinc-800 text-sm font-semibold text-white">
+      <div className="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-slate-200 text-sm font-semibold text-slate-900">
           Payment Transactions
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-zinc-950/60 text-zinc-400 border-b border-zinc-800">
+            <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
               <tr>
                 <th className="px-5 py-3">Transaction ID</th>
                 <th className="px-5 py-3">Provider</th>
@@ -204,27 +204,27 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
                 <th className="px-5 py-3">Date</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800">
+            <tbody className="divide-y divide-slate-200">
               {transactions.map((t) => (
-                <tr key={t.id} className="hover:bg-zinc-800/30">
-                  <td className="px-5 py-3 font-mono text-zinc-300">{t.id}</td>
-                  <td className="px-5 py-3 uppercase text-zinc-300">{t.provider}</td>
-                  <td className="px-5 py-3 font-mono text-zinc-400">{t.provider_order_id}</td>
-                  <td className="px-5 py-3 font-semibold text-white">
+                <tr key={t.id} className="hover:bg-slate-100/30">
+                  <td className="px-5 py-3 font-mono text-slate-700">{t.id}</td>
+                  <td className="px-5 py-3 uppercase text-slate-700">{t.provider}</td>
+                  <td className="px-5 py-3 font-mono text-slate-500">{t.provider_order_id}</td>
+                  <td className="px-5 py-3 font-semibold text-slate-900">
                     {formatMoney(t.amount_paise, (t.currency as 'INR' | 'USD') || 'INR')}
                   </td>
                   <td className="px-5 py-3">
                     <span
                       className={`px-2 py-0.5 rounded-full text-[11px] font-medium ${
                         t.status === 'PAID'
-                          ? 'bg-emerald-500/15 text-emerald-400'
-                          : 'bg-amber-500/15 text-amber-400'
+                          ? 'bg-emerald-500/15 text-emerald-600'
+                          : 'bg-amber-500/15 text-amber-600'
                       }`}
                     >
                       {t.status}
                     </span>
                   </td>
-                  <td className="px-5 py-3 text-zinc-400">{new Date(t.created_at).toLocaleString()}</td>
+                  <td className="px-5 py-3 text-slate-500">{new Date(t.created_at).toLocaleString()}</td>
                 </tr>
               ))}
             </tbody>
