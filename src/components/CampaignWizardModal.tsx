@@ -304,6 +304,43 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                   />
                 </div>
               </div>
+
+              {Number(dailyBudgetMajor) > 0 && Number(bidMajor) > 0 && (
+                <div className="p-3.5 rounded-xl bg-[#050507] border border-white/[0.08] grid grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <div className="text-zinc-400">Total Cap</div>
+                    <div className="font-semibold text-white mt-0.5">
+                      ₹{(Number(dailyBudgetMajor) * (Number(durationDays) || 7)).toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Daily Delivery</div>
+                    <div className="font-semibold text-[#38BDF8] mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)).toLocaleString()} clicks/day`
+                        : `~${Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000).toLocaleString()} impr/day`}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Total ({durationDays || 7}d)</div>
+                    <div className="font-semibold text-emerald-400 mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${(Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)) * (Number(durationDays) || 7)).toLocaleString()} clicks`
+                        : `~${(Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000) * (Number(durationDays) || 7)).toLocaleString()} impr`}
+                    </div>
+                  </div>
+                </div>
+              )}
+              {Number(dailyBudgetMajor) > 0 && Number(durationDays) > 0 && (
+                <div className="px-4 py-3 rounded-xl bg-[#050507] border border-white/[0.08] flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="text-zinc-400">
+                    Total Campaign Cap ({durationDays} days × {Number(dailyBudgetMajor).toLocaleString()}/day):
+                  </span>
+                  <span className="font-semibold text-white">
+                    ₹{(Number(dailyBudgetMajor) * Number(durationDays)).toLocaleString()} max spend
+                  </span>
+                </div>
+              )}
               {couponCode.trim().toUpperCase() === 'DEMO' && (
                 <div className="px-3.5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300">
                   Promo code <strong>DEMO</strong> applied — campaign is auto-funded, auto-approved, and goes live immediately.
@@ -349,6 +386,33 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                   />
                 </div>
               </div>
+
+              {Number(dailyBudgetMajor) > 0 && Number(bidMajor) > 0 && (
+                <div className="p-3.5 rounded-xl bg-[#050507] border border-white/[0.08] grid grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <div className="text-zinc-400">Total Cap</div>
+                    <div className="font-semibold text-white mt-0.5">
+                      ₹{(Number(dailyBudgetMajor) * (Number(durationDays) || 7)).toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Daily Delivery</div>
+                    <div className="font-semibold text-[#38BDF8] mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)).toLocaleString()} clicks/day`
+                        : `~${Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000).toLocaleString()} impr/day`}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Total ({durationDays || 7}d)</div>
+                    <div className="font-semibold text-emerald-400 mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${(Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)) * (Number(durationDays) || 7)).toLocaleString()} clicks`
+                        : `~${(Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000) * (Number(durationDays) || 7)).toLocaleString()} impr`}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-medium text-zinc-300 mb-2">Target HackLab Apps (Multi-App Delivery)</label>
@@ -536,6 +600,33 @@ export const CampaignWizardModal: React.FC<Props> = ({ businessName, onClose, on
                   />
                 </div>
               </div>
+
+              {Number(dailyBudgetMajor) > 0 && Number(bidMajor) > 0 && (
+                <div className="p-3.5 rounded-xl bg-[#050507] border border-white/[0.08] grid grid-cols-3 gap-3 text-xs">
+                  <div>
+                    <div className="text-zinc-400">Total Cap</div>
+                    <div className="font-semibold text-white mt-0.5">
+                      ₹{(Number(dailyBudgetMajor) * (Number(durationDays) || 7)).toLocaleString()}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Daily Delivery</div>
+                    <div className="font-semibold text-[#38BDF8] mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)).toLocaleString()} clicks/day`
+                        : `~${Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000).toLocaleString()} impr/day`}
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-zinc-400">Est. Total ({durationDays || 7}d)</div>
+                    <div className="font-semibold text-emerald-400 mt-0.5">
+                      {billingEvent === 'CLICKS'
+                        ? `~${(Math.floor(Number(dailyBudgetMajor) / Number(bidMajor)) * (Number(durationDays) || 7)).toLocaleString()} clicks`
+                        : `~${(Math.floor((Number(dailyBudgetMajor) / Number(bidMajor)) * 1000) * (Number(durationDays) || 7)).toLocaleString()} impr`}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Live Creative Preview */}
               <div>

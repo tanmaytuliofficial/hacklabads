@@ -1,7 +1,24 @@
 import React, { useEffect, useState } from 'react';
-import { CreditCard, Wallet, CheckCircle2, Sparkles } from 'lucide-react';
+import { CreditCard, Wallet, CheckCircle2, Sparkles, Calculator } from 'lucide-react';
 import { apiFetch, formatMoney } from '../api';
 import type { AdAccount, PaymentTransaction } from '../types';
+
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
+  }
+}
+
+function loadRazorpaySdk(): Promise<boolean> {
+  if (window.Razorpay) return Promise.resolve(true);
+  return new Promise((resolve) => {
+    const script = document.createElement('script');
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
 
 interface Props {
   onBalanceUpdated: () => void;
@@ -18,6 +35,9 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
   const [provider, setProvider] = useState<'razorpay' | 'stripe'>('razorpay');
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
+  const [calcModel, setCalcModel] = useState<'CLICKS' | 'IMPRESSIONS'>('CLICKS');
+  const [calcBid, setCalcBid] = useState('10');
+  const [calcDays, setCalcDays] = useState('7');
 
   const load = async () => {
     const res = await apiFetch<{
@@ -42,7 +62,12 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
       const amountPaise = Math.round(Number(amountMajor) * 100);
       const order = await apiFetch<{
         mode: 'live' | 'sandbox';
+        provider?: 'razorpay' | 'stripe';
         txnId: string;
+        orderId?: string;
+        keyId?: string;
+        amount?: number;
+        currency?: string;
         checkoutUrl?: string;
       }>('/api/billing/topup/create', {
         method: 'POST',
@@ -53,8 +78,50 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
         }),
       });
 
-      if (order.mode === 'live' && order.checkoutUrl) {
+      if (order.mode === 'live' && order.provider === 'stripe' && order.checkoutUrl) {
         window.location.href = order.checkoutUrl;
+        return;
+      }
+
+      if (order.mode === 'live' && order.provider === 'razorpay' && order.orderId && order.keyId) {
+        const sdkLoaded = await loadRazorpaySdk();
+        if (!sdkLoaded || !window.Razorpay) {
+          throw new Error('Failed to load Razorpay Checkout SDK.');
+        }
+        const rzp = new window.Razorpay({
+          key: order.keyId,
+          amount: order.amount || amountPaise,
+          currency: order.currency || account?.currency || 'INR',
+          name: 'HackLab Ads Manager',
+          description: 'Prepaid Ad Wallet Top-Up',
+          order_id: order.orderId,
+          handler: async (resp: {
+            razorpay_order_id: string;
+            razorpay_payment_id: string;
+            razorpay_signature: string;
+          }) => {
+            await apiFetch('/api/billing/topup/verify', {
+              method: 'POST',
+              body: JSON.stringify({
+                txnId: order.txnId,
+                razorpayOrderId: resp.razorpay_order_id,
+                razorpayPaymentId: resp.razorpay_payment_id,
+                razorpaySignature: resp.razorpay_signature,
+              }),
+            });
+            setMessage(`Payment verified! Added ${formatMoney(amountPaise, account?.currency)} to your Ad Wallet.`);
+            await load();
+            onBalanceUpdated();
+            setLoading(false);
+          },
+          modal: {
+            ondismiss: () => {
+              setLoading(false);
+            },
+          },
+          theme: { color: '#0066FF' },
+        });
+        rzp.open();
         return;
       }
 
@@ -187,6 +254,104 @@ export const BillingView: React.FC<Props> = ({ onBalanceUpdated }) => {
           </div>
         )}
       </form>
+
+      {/* Cost & Reach Estimator */}
+      {(() => {
+        const sym = account?.currency === 'USD' ? '$' : '₹';
+        const budget = Math.max(100, Number(amountMajor) || 0);
+        const bid = Math.max(1, Number(calcBid) || 1);
+        const days = Math.max(1, Number(calcDays) || 1);
+        const dailyBudget = Math.round(budget / days);
+        const estClicks = calcModel === 'CLICKS' ? Math.floor(budget / bid) : Math.floor(((budget / bid) * 1000) * 0.025);
+        const estImprMin = calcModel === 'IMPRESSIONS' ? Math.floor((budget / bid) * 1000) : Math.floor(estClicks / 0.035);
+        const estImprMax = calcModel === 'IMPRESSIONS' ? Math.floor((budget / bid) * 1000) : Math.floor(estClicks / 0.015);
+        return (
+          <div className="p-6 rounded-2xl bg-zinc-900 border border-zinc-800 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <Calculator className="w-4 h-4 text-blue-400" />
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Cost &amp; Reach Estimator</h3>
+                  <p className="text-xs text-zinc-400">
+                    Formula: {calcModel === 'CLICKS' ? 'Clicks = Budget ÷ CPC Bid' : 'Impressions = (Budget ÷ CPM Bid) × 1,000'} · Daily Cap = Budget ÷ Days
+                  </p>
+                </div>
+              </div>
+              <div className="inline-flex p-1 rounded-lg bg-zinc-950 border border-zinc-800 text-xs">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCalcModel('CLICKS');
+                    setCalcBid('10');
+                  }}
+                  className={`px-3 py-1 rounded-md font-medium transition ${calcModel === 'CLICKS' ? 'bg-blue-600 text-white' : 'text-zinc-400'}`}
+                >
+                  CPC (Per Click)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setCalcModel('IMPRESSIONS');
+                    setCalcBid('100');
+                  }}
+                  className={`px-3 py-1 rounded-md font-medium transition ${calcModel === 'IMPRESSIONS' ? 'bg-blue-600 text-white' : 'text-zinc-400'}`}
+                >
+                  CPM (Per 1,000 Impr.)
+                </button>
+              </div>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs text-zinc-400 mb-1">
+                  {calcModel === 'CLICKS' ? `Max CPC Bid (${sym} per click)` : `Max CPM Bid (${sym} per 1,000 impr)`}
+                </label>
+                <input
+                  type="number"
+                  min={1}
+                  value={calcBid}
+                  onChange={(e) => setCalcBid(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+                />
+              </div>
+              <div>
+                <label className="block text-xs text-zinc-400 mb-1">Campaign Duration (Days)</label>
+                <input
+                  type="number"
+                  min={1}
+                  max={365}
+                  value={calcDays}
+                  onChange={(e) => setCalcDays(e.target.value)}
+                  className="w-full px-3.5 py-2 rounded-xl bg-zinc-950 border border-zinc-800 text-sm text-white"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+              <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="text-[11px] text-zinc-400">Daily Budget Pace</div>
+                <div className="text-base font-bold text-white mt-0.5">{sym}{dailyBudget.toLocaleString()}/day</div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="text-[11px] text-zinc-400">Estimated Impressions</div>
+                <div className="text-base font-bold text-blue-400 mt-0.5">
+                  {calcModel === 'IMPRESSIONS'
+                    ? estImprMin.toLocaleString()
+                    : `${estImprMin.toLocaleString()} – ${estImprMax.toLocaleString()}`}
+                </div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="text-[11px] text-zinc-400">Estimated Clicks</div>
+                <div className="text-base font-bold text-emerald-400 mt-0.5">~{estClicks.toLocaleString()}</div>
+              </div>
+              <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                <div className="text-[11px] text-zinc-400">Impressions / Day</div>
+                <div className="text-base font-bold text-white mt-0.5">~{Math.round(estImprMin / days).toLocaleString()}/day</div>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
         <div className="px-5 py-3.5 border-b border-zinc-800 text-sm font-semibold text-white">
