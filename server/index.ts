@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
+import fs from 'node:fs';
+import path from 'node:path';
 import { initDatabase } from './db.js';
 import { registerAuthRoutes } from './auth.js';
 import { registerAdsManagerRoutes } from './routes/adsManager.js';
@@ -25,6 +27,14 @@ registerAdsManagerRoutes(app);
 registerAdEngineRoutes(app);
 registerBillingRoutes(app);
 registerSdkRoute(app);
+
+const distDir = path.resolve(process.cwd(), 'dist');
+if (fs.existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.get(/^(?!\/api).*/, (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`[hacklab-ads] API & Ad Engine running on http://localhost:${PORT}`);
